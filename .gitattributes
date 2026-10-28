@@ -1,0 +1,6 @@
+*.ipynb linguist-documentation
+*.html linguist-documentation
+*.md linguist-documentation
+*.svg linguist-vendored
+*.csv linguist-vendored
+*.json linguist-vendored
