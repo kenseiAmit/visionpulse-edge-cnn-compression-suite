@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionpulse"
+version = "1.0.0"
+description = "End-to-end neural network compression (Cubic GMP, Layer-Sensitive FX INT8 PTQ/QAT, Knowledge Distillation) and PyTorch Mobile XNNPACK deployment suite"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Amit Kumar", email = "kenseiamit@gmail.com"}]
+dependencies = [
+  "torch>=2.1.0,<3.0.0",
+  "torchvision>=0.16.0,<1.0.0",
+  "numpy>=1.24.0",
+  "matplotlib>=3.7.0",
+  "seaborn>=0.13.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+visionpulse-bench = "visionpulse.mobile_bench:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
