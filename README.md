@@ -19,3 +19,20 @@
 
 ## Overview
 
+**VisionPulse** is an end-to-end neural network compression and mobile edge deployment suite (`MobileNetV3-Small` household object recognition). Diagnosing post-`BatchNorm2d`/`Hardswish` activation outliers (`622.3` peak range in `features.0..3`, accounting for `0.69%` of weights), it combines **cubic Gradual Magnitude Pruning (`0% -> 35%`)**, **layer-sensitive mixed-precision Static FX INT8 quantization**, **TorchScript freezing**, and **XNNPACK `optimize_for_mobile`**.
+
+- **71.1% Smaller:** `5.96 MB -> 1.72 MB` (`0.60 MB` with Knowledge Distillation)
+- **9.22x Faster CPU Inference:** `40.04 ms -> 3.74 ms` (`267.1 FPS` paired / `3.53 ms, 283.4 FPS` standalone)
+- **+0.40 pp Higher Top-1 Accuracy:** `88.00% -> 88.40%` mobile (`88.80%` pre-export JIT)
+
+<p align="center">
+  <img src="assets/live-demo.svg" alt="VisionPulse Mobile Benchmark" width="92%" />
+</p>
+
+## Empirical Diagnostics & Pareto Frontier
+
+| Pareto Frontier | Champion Pipeline Progression |
+| :---: | :---: |
+| ![Pareto](docs/images/figures/01_pareto_frontier_size_latency_accuracy.png) | ![Progression](docs/images/figures/02_champion_pipeline_progression.png) |
+| **Layer Outlier Diagnostic** | **Per-Class Accuracy Heatmap** |
+| ![Outliers](docs/images/figures/03_layer_outlier_diagnostic.png) | ![Heatmap](docs/images/figures/04_per_class_accuracy_heatmap.png) |
