@@ -36,3 +36,12 @@
 | ![Pareto](docs/images/figures/01_pareto_frontier_size_latency_accuracy.png) | ![Progression](docs/images/figures/02_champion_pipeline_progression.png) |
 | **Layer Outlier Diagnostic** | **Per-Class Accuracy Heatmap** |
 | ![Outliers](docs/images/figures/03_layer_outlier_diagnostic.png) | ![Heatmap](docs/images/figures/04_per_class_accuracy_heatmap.png) |
+
+## Quickstart
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -v
+python deployable_models/inference_benchmark_demo.py
+```
