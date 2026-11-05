@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 880" width="1480" height="880" role="img" aria-label="VisionPulse: Edge CNN Compression &amp; Mobile XNNPACK Suite — Enterprise Architecture Blueprint">
+  <defs>
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.7"/>
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="zoneShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <linearGradient id="topBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="35%" stop-color="#4F46E5"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Daylight Slate Frame -->
+  <rect width="1480" height="880" rx="20" fill="#F8FAFC"/>
+  <rect width="1480" height="880" rx="20" fill="url(#archGrid)"/>
+  <rect x="1" y="1" width="1478" height="878" rx="19" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Header Banner -->
+  <path d="M 2 20 Q 2 2 20 2 L 1460 2 Q 1478 2 1478 20 L 1478 92 L 2 92 Z" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="1476" height="5" rx="2.5" fill="url(#topBarGrad)"/>
+  <line x1="2" y1="92" x2="1478" y2="92" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <g transform="translate(28, 22)"><rect width="48" height="48" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/><g transform="translate(4.0, 4.0)"><path d="M9 26 A 12 12 0 1 1 31 26" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/><path d="M20 21 L26.5 13.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="#2563EB"/></g></g>
+  <text x="90" y="45" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800" letter-spacing="-0.4">VisionPulse: Edge CNN Compression &amp; Mobile XNNPACK Suite</text>
+  <text x="90" y="68" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.3" font-weight="500">Reference Blueprint · Cubic GMP (0-&gt;35%), Layer-Sensitive FX INT8 (features.0..3 FP32), KD &amp; PyTorch Mobile</text>
+
+  <!-- Header Right Legend -->
+  <g transform="translate(918, 20)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600">
+    <rect width="534" height="52" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="16" y1="18" x2="46" y2="18" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+    <text x="54" y="22" fill="#334155">Baseline &amp; Outliers</text>
+    <line x1="258" y1="18" x2="288" y2="18" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+    <text x="296" y="22" fill="#334155">Pruning &amp; KD Plane</text>
+    <line x1="16" y1="37" x2="46" y2="37" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrowPurple)"/>
+    <text x="54" y="41" fill="#334155">Mixed-Precision INT8</text>
+    <rect x="258" y="30" width="28" height="13" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="296" y="41" fill="#991B1B">Edge SLA &amp; 1-LSB Gate</text>
+  </g>
+
+  <!-- SWIMLANE 01 -->
+  <g transform="translate(28, 112)" filter="url(#zoneShadow)">
+    <rect width="296" height="664" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 280 1 Q 295 1 295 16 L 295 58 L 1 58 Z" fill="#F0F9FF"/>
+    <line x1="1" y1="58" x2="295" y2="58" stroke="#BAE6FD" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#0284C7"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">01</text>
+    <text x="54" y="28" fill="#0C4A6E" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">VISION MODEL &amp; OUTLIERS</text>
+    <text x="54" y="45" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">MobileNetV3-Small · DomusAI</text>
+  </g>
+  
+  <g transform="translate(44, 190)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#0284C7"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><rect x="11" y="11" width="18" height="18" rx="4" fill="none" stroke="#0284C7" stroke-width="1.9"/><circle cx="20" cy="20" r="3.5" fill="#0284C7"/><path d="M15 7 V11 M25 7 V11 M15 29 V33 M25 29 V33 M7 15 H11 M7 25 H11 M29 15 H33 M29 25 H33" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="12.8" font-weight="800">FP32 MobileNetV3 Baseline</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">5.96 MB · 40.04 ms (25 FPS)</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 1.53M params across 10 classes</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 88.00% Top-1 / 99.20% Top-5</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Forward-hook activation profiling</text>
+    <rect x="18" y="132" width="148" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="92.0" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">Baseline Reference</text>
+  </g>
+  
+  <g transform="translate(44, 366)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#0EA5E9"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><path d="M7 20 H13 L17 10 L22 30 L26 16 L29 20 H33" fill="none" stroke="#0284C7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="12.8" font-weight="800">Stem Outlier Diagnostic</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">0.69% Params -&gt; 622.3 Spike</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• features.0..3 spikes up to 622.3</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 99.31% deeper layers stay &lt;=43.9</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="10.4" font-weight="500">• Naive full INT8 collapses to 10.1%</text>
+    <rect x="18" y="132" width="155" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="95.5" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">Root Cause Isolated</text>
+  </g>
+  
+  <g transform="translate(44, 542)" filter="url(#cardShadow)">
+    <rect width="264" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="0" y="0" width="5" height="156" rx="2.5" fill="#38BDF8"/>
+    <g transform="translate(18, 16)"><rect width="40" height="40" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(0.0, 0.0)"><rect x="9" y="9" width="22" height="8" rx="2" fill="none" stroke="#0284C7" stroke-width="1.8"/><line x1="7" y1="20" x2="33" y2="20" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="3 2"/><rect x="9" y="23" width="22" height="8" rx="2" fill="none" stroke="#0284C7" stroke-width="1.8"/></g></g>
+    <text x="68" y="32" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="12.8" font-weight="800">Pareto KD (&lt;1 MB) Track</text>
+    <text x="68" y="50" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">0.6x Student · 0.60 MB INT8</text>
+    <line x1="18" y1="68" x2="248" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="18" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Channel-sliced student network</text><text x="18" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Soft-logit KL + feature hints</text><text x="18" y="124" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• 3.78 ms (264.6 FPS) at 79.2% Acc</text>
+    <rect x="18" y="132" width="148" height="17" rx="8.5" fill="#F0F9FF"/>
+    <text x="92.0" y="144" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">-89.9% Binary Size</text>
+  </g>
+  <rect x="44" y="716" width="264" height="42" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="176" y="734" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">ARM64 NEON / x86 FBGEMM</text>
+  <text x="176" y="749" text-anchor="middle" fill="#64748B" font-family="Inter, -apple-system, sans-serif" font-size="10.3">Cross-platform qnnpack/fbgemm auto-select</text>
+
+  <!-- SWIMLANE 02 -->
+  <g transform="translate(370, 112)" filter="url(#zoneShadow)">
+    <rect width="328" height="664" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 312 1 Q 327 1 327 16 L 327 58 L 1 58 Z" fill="#EEF2FF"/>
+    <line x1="1" y1="58" x2="327" y2="58" stroke="#C7D2FE" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#4F46E5"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">02</text>
+    <text x="54" y="28" fill="#1E1B4B" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">IN-TRAINING REGULARIZATION</text>
+    <text x="54" y="45" fill="#4338CA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">src/visionpulse/compression/</text>
+  </g>
+  
+  <g transform="translate(388, 190)" filter="url(#cardShadow)">
+    <rect width="292" height="154" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M8 10 H32 L23 20.5 V30 L17 32.5 V20.5 Z" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Cubic Gradual Pruning</text>
+    <text x="68" y="51" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">0% -&gt; 35% Sparsity Schedule</text>
+    <line x1="16" y1="68" x2="276" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Zhu &amp; Gupta cubic mask schedule</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Zeros noisy classifier weights</text>
+    <rect x="16" y="122" width="260" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="146" y="137" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">88.00% -&gt; 89.10% FP32 Regularized</text>
+  </g>
+  
+  <g transform="translate(388, 382)" filter="url(#cardShadow)">
+    <rect width="292" height="150" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M20 8 L32 14 L20 20 L8 14 Z" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 20 L20 26 L32 20 M8 26 L20 32 L32 26" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">Layer-Sensitive FX INT8</text>
+    <text x="68" y="51" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">features.0..3 FP32 + qint8</text>
+    <line x1="16" y1="68" x2="276" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• PerChannelMinMaxObserver weights</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• HistogramObserver + FixedQParams</text>
+    <rect x="16" y="118" width="260" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="146" y="133" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">1.76 MB · 88.80% Top-1 (+0.80 pp)</text>
+  </g>
+
+  <!-- Card 2C: Prominent Foundation / Store Card -->
+  <g transform="translate(388, 570)" filter="url(#cardShadow)">
+    <rect width="292" height="186" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="292" height="6" rx="3" fill="#0891B2"/>
+    <g transform="translate(16, 20)"><rect width="44" height="44" rx="10" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.2"/><g transform="translate(2.0, 2.0)"><path d="M15 13 L9 20 L15 27 M25 13 L31 20 L25 27 M22 10 L18 30" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="72" y="37" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.3" font-weight="800">TorchScript Graph Freeze</text>
+    <text x="72" y="55" fill="#0E7490" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="700">trace -&gt; freeze -&gt; optimize</text>
+    <line x1="16" y1="74" x2="276" y2="74" stroke="#F1F5F9" stroke-width="1.2"/>
+    <g transform="translate(16, 86)">
+      <rect width="124" height="44" rx="8" fill="#F0FDFA" stroke="#CCFBF1"/>
+      <text x="62" y="20" text-anchor="middle" fill="#0F766E" font-family="ui-monospace, Menlo, monospace" font-size="13.8" font-weight="800">1.72 MB</text>
+      <text x="62" y="36" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">-71.1% Size</text>
+      <rect x="136" y="0" width="124" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="198" y="20" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="13.8" font-weight="800">4.90 ms</text>
+      <text x="198" y="36" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="9.8" font-weight="600">8.17x Speedup</text>
+    </g>
+    <text x="146" y="152" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">Fuses Conv+BN+Hardswish before mobile</text>
+    <text x="146" y="170" text-anchor="middle" fill="#64748B" font-family="Inter, -apple-system, sans-serif" font-size="10.2">Eliminates Python interpreter overhead</text>
+  </g>
+
+  <!-- SWIMLANE 03 -->
+  <g transform="translate(744, 112)" filter="url(#zoneShadow)">
+    <rect width="360" height="664" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 344 1 Q 359 1 359 16 L 359 58 L 1 58 Z" fill="#ECFDF5"/>
+    <line x1="1" y1="58" x2="359" y2="58" stroke="#A7F3D0" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#059669"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">03</text>
+    <text x="54" y="28" fill="#064E3B" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">PYTORCH MOBILE &amp; VERIFY</text>
+    <text x="54" y="45" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">XNNPACK · Lite Interpreter</text>
+  </g>
+
+  <!-- Card 3A -->
+  <g transform="translate(762, 190)" filter="url(#cardShadow)">
+    <rect width="324" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M13 28 H27.5 C30.8 28 33 25.7 33 22.7 C33 20 31 17.8 28.3 17.5 C27.4 13.2 23.6 10.5 19.3 10.5 C14.6 10.5 10.9 14 10.6 18.6 C8.4 19.3 7 21.3 7 23.7 C7 26.2 9.5 28 13 28 Z" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">XNNPACK Mobile Export</text>
+    <text x="68" y="51" fill="#0D9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">optimize_for_mobile (.pt/.ptl)</text>
+    <line x1="16" y1="67" x2="308" y2="67" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="87" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• visionpulse_mobile_xnnpack.pt (1.72 MB)</text><text x="16" y="106" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• visionpulse_mobile_lite.ptl (1.76 MB)</text>
+  </g>
+
+  <!-- Card 3B -->
+  <g transform="translate(762, 358)" filter="url(#cardShadow)">
+    <rect width="324" height="156" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M9 26 A 12 12 0 1 1 31 26" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/><path d="M20 21 L26.5 13.5" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="#0284C7"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">On-Device CPU Runtime</text>
+    <text x="68" y="51" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">3.74 ms Paired (267.1 FPS)</text>
+    <line x1="16" y1="68" x2="308" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• 3.53 ms standalone (283.4 FPS)</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• 9.22x faster than FP32 baseline</text><text x="16" y="126" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="500">• 88.40% Top-1 (+0.40 pp vs FP32)</text>
+  </g>
+
+  <!-- Trust / Governance Boundary Box around Card 3C -->
+  <g transform="translate(756, 550)">
+    <rect width="336" height="210" rx="14" fill="#FEF2F2" fill-opacity="0.55" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <rect x="14" y="-10" width="201" height="20" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="114.4" y="4" text-anchor="middle" fill="#991B1B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" letter-spacing="0.4">NUMERICAL EQUIVALENCE GATE</text>
+
+    <g transform="translate(8, 15)" filter="url(#cardShadow)">
+      <rect width="320" height="186" rx="11" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.3"/>
+      <g transform="translate(14, 14)"><rect width="42" height="42" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M20 7 L31 11.5 V19.5 C31 26.8 26.2 31.5 20 34 C13.8 31.5 9 26.8 9 19.5 V11.5 Z" fill="none" stroke="#059669" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 20.5 L18.8 23.8 L25.2 17.2" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+      <text x="68" y="31" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14.2" font-weight="800">1-LSB Equivalence Check</text>
+      <text x="68" y="49" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">FP32 vs Mobile XNNPACK Verify</text>
+      <line x1="14" y1="64" x2="306" y2="64" stroke="#F1F5F9" stroke-width="1.2"/>
+      <text x="14" y="84" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• 0.998379 logit cosine similarity</text><text x="14" y="104" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• 7.0e-5 max softmax delta (1 LSB)</text><text x="14" y="124" fill="#334155" font-family="Inter, -apple-system, sans-serif" font-size="11.3" font-weight="600">• 24 checkpoints benchmarked</text>
+      <rect x="14" y="150" width="292" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="160" y="166" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">cos=0.99838 · max_prob_diff=7e-5</text>
+    </g>
+  </g>
+
+  <!-- SWIMLANE 04 -->
+  <g transform="translate(1150, 112)" filter="url(#zoneShadow)">
+    <rect width="302" height="664" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <path d="M 1 16 Q 1 1 16 1 L 286 1 Q 301 1 301 16 L 301 58 L 1 58 Z" fill="#F5F3FF"/>
+    <line x1="1" y1="58" x2="301" y2="58" stroke="#DDD6FE" stroke-width="1.2"/>
+    <rect x="16" y="15" width="28" height="28" rx="7" fill="#7C3AED"/>
+    <text x="30" y="34" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800">04</text>
+    <text x="54" y="28" fill="#2E1065" font-family="Inter, -apple-system, sans-serif" font-size="12.2" font-weight="800" letter-spacing="0.4">TELEMETRY &amp; CI GATES</text>
+    <text x="54" y="45" fill="#6D28D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">stats/ · tests/ · ci.yml</text>
+  </g>
+
+  <!-- Card 4A -->
+  <g transform="translate(1166, 190)" filter="url(#cardShadow)">
+    <rect width="270" height="164" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><path d="M20 8 L32 14 L20 20 L8 14 Z" fill="none" stroke="#7C3AED" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 20 L20 26 L32 20 M8 26 L20 32 L32 26" fill="none" stroke="#7C3AED" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">24-Model Pareto Dataset</text>
+    <text x="68" y="51" fill="#7C3AED" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">stats/master_benchmarks.csv</text>
+    <line x1="16" y1="68" x2="254" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Pareto frontier &amp; progression SVG</text><text x="16" y="108" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Layer outlier diagnostic chart</text><text x="16" y="128" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Per-class accuracy heatmap (10x24)</text>
+  </g>
+
+  <!-- Card 4B: 2x2 Verified Benchmark Scorecard -->
+  <g transform="translate(1166, 374)" filter="url(#cardShadow)">
+    <rect width="270" height="202" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="16" y="26" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="800">Verified Edge SLA Telemetry</text>
+    <text x="16" y="42" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Champion Pipeline 2 + XNNPACK</text>
+    
+    <g transform="translate(14, 54)">
+      <rect width="116" height="62" rx="8" fill="#FAF5FF" stroke="#E9D5FF"/>
+      <text x="10" y="19" fill="#6B21A8" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">SIZE DELTA</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">-71.1%</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#E9D5FF"/>
+      <rect x="10" y="50" width="91" height="4" rx="2" fill="#7C3AED"/>
+    </g>
+    <g transform="translate(140, 54)">
+      <rect width="116" height="62" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="10" y="19" fill="#065F46" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">SPEEDUP</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">9.22x</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#A7F3D0"/>
+      <rect x="10" y="50" width="92" height="4" rx="2" fill="#059669"/>
+    </g>
+    <g transform="translate(14, 126)">
+      <rect width="116" height="62" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+      <text x="10" y="19" fill="#075985" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">TOP-1 ACC</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">88.40%</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#BAE6FD"/>
+      <rect x="10" y="50" width="90" height="4" rx="2" fill="#0284C7"/>
+    </g>
+    <g transform="translate(140, 126)">
+      <rect width="116" height="62" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="10" y="19" fill="#92400E" font-family="Inter, sans-serif" font-size="9.6" font-weight="700">MOBILE FPS</text>
+      <text x="10" y="42" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="16.5" font-weight="800">267.1</text>
+      <rect x="10" y="50" width="96" height="4" rx="2" fill="#FDE68A"/>
+      <rect x="10" y="50" width="93" height="4" rx="2" fill="#D97706"/>
+    </g>
+  </g>
+
+  <!-- Card 4C -->
+  <g transform="translate(1166, 596)" filter="url(#cardShadow)">
+    <rect width="270" height="160" rx="12" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+    <g transform="translate(16, 16)"><rect width="42" height="42" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/><g transform="translate(1.0, 1.0)"><circle cx="20" cy="20" r="12" fill="none" stroke="#16A34A" stroke-width="2"/><path d="M14.5 20.2 L18.3 24 L26 16.2" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="68" y="33" fill="#0F172A" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="800">Offline Pytest &amp; Model Gate</text>
+    <text x="68" y="51" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700">Bundled .pt/.ptl Verification</text>
+    <line x1="16" y1="68" x2="254" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+    <text x="16" y="88" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Cubic schedule &amp; KD loss tests</text><text x="16" y="107" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Mixed-precision FX qconfig tests</text><text x="16" y="126" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="500">• Live inference on 1.72 MB .pt</text>
+    <rect x="16" y="134" width="238" height="18" rx="5" fill="#F0FDF4"/>
+    <text x="135" y="147" text-anchor="middle" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">.github/workflows/ci.yml · Passing</text>
+  </g>
+
+  <!-- NUMBERED DATA-FLOW CONNECTORS -->
+  <path d="M 324 268 L 384 268" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="350" cy="268" r="11" fill="#4F46E5"/>
+  <text x="350" y="272" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800">1</text>
+
+  <path d="M 534 344 L 534 378" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="534" cy="361" r="10.5" fill="#4F46E5"/>
+  <text x="534" y="365" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">2</text>
+
+  <path d="M 534 532 L 534 566" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowIndigo)"/>
+  <circle cx="534" cy="549" r="10.5" fill="#4F46E5"/>
+  <text x="534" y="553" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">3</text>
+
+  <path d="M 924 320 L 924 354" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+  <circle cx="924" cy="337" r="10.5" fill="#059669"/>
+  <text x="924" y="341" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">4</text>
+
+  <path d="M 762 436 L 721 436 L 721 654 L 684 654" fill="none" stroke="#0284C7" stroke-width="2.3" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  <g transform="translate(705, 526)">
+    <rect x="-15" y="0" width="62" height="36" rx="7" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+    <text x="16" y="15" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.3" font-weight="800">TorchScript</text>
+    <text x="16" y="28" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.3" font-weight="800">XNNPACK</text>
+  </g>
+
+  <path d="M 1036 514 L 1036 562" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+  <circle cx="1036" cy="535" r="10.5" fill="#059669"/>
+  <text x="1036" y="539" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">5</text>
+
+  <path d="M 1084 654 L 1127 654 L 1127 272 L 1162 272" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <circle cx="1127" cy="463" r="11.5" fill="#7C3AED"/>
+  <text x="1127" y="467" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800">6</text>
+
+  <path d="M 1301 354 L 1301 370" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowPurple)"/>
+
+  <!-- Bottom 6-Step Flow Summary Bar -->
+  <g transform="translate(28, 792)">
+    <rect width="1424" height="66" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <g transform="translate(20, 18)" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#334155">
+      <rect x="0" y="6" width="18" height="18" rx="9" fill="#4F46E5"/><text x="9" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">1</text><text x="23" y="19">Profile Outliers</text>
+      <text x="136" y="19" fill="#94A3B8">→</text>
+      <rect x="154" y="6" width="18" height="18" rx="9" fill="#4F46E5"/><text x="163" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">2</text><text x="177" y="19">Cubic GMP (35%)</text>
+      <text x="284" y="19" fill="#94A3B8">→</text>
+      <rect x="302" y="6" width="18" height="18" rx="9" fill="#0891B2"/><text x="311" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">3</text><text x="325" y="19">Mixed FX INT8</text>
+      <text x="419" y="19" fill="#94A3B8">→</text>
+      <rect x="437" y="6" width="18" height="18" rx="9" fill="#0284C7"/><text x="446" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">4</text><text x="460" y="19">TorchScript Freeze</text>
+      <text x="586" y="19" fill="#94A3B8">→</text>
+      <rect x="604" y="6" width="18" height="18" rx="9" fill="#059669"/><text x="613" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">5</text><text x="627" y="19">XNNPACK Mobile</text>
+      <text x="727" y="19" fill="#94A3B8">→</text>
+      <rect x="745" y="6" width="18" height="18" rx="9" fill="#7C3AED"/><text x="754" y="19" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="800">6</text><text x="768" y="19">1-LSB &amp; CI Gate</text>
+    </g>
+    <line x1="1098" y1="12" x2="1098" y2="54" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="1116" y="29" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">visionpulse-edge-cnn-compression-suite</text>
+    <text x="1116" y="46" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.3">Amit Kumar (@kenseiAmit) · MIT License</text>
+  </g>
+</svg>
