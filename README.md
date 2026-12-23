@@ -45,3 +45,8 @@ pip install -e ".[dev]"
 pytest -v
 python deployable_models/inference_benchmark_demo.py
 ```
+
+
+### Additional Empirical Telemetry
+
+![Epoch-by-Epoch Compression Training & Gradual Pruning Sparsity](docs/images/figures/05_compression_training_and_sparsity_curves.png)
